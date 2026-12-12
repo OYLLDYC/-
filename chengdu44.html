@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>成都市第四十四中学 · 温暖教育 筑梦未来</title>
+<meta name="description" content="成都市第四十四中学（成都市洞子口职业高级中学校）创办于1958年，秉持温暖教育理念，培养坚果青年。">
+<style>
+/* ============ 基础变量与重置 ============ */
+:root{
+  --bg:#040714; --bg2:#070d22; --bg3:#0b1430;
+  --gold:#f8cf5a; --gold2:#ff9d3b; --cyan:#57e6ff; --purple:#b184ff; --pink:#ff7eb6;
+  --txt:#eaf0ff; --muted:#9fb0d6; --line:rgba(160,190,255,.16);
+  --serif:"Songti SC","STSong","Noto Serif SC",serif;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--sans);overflow-x:hidden;line-height:1.7;-webkit-font-smoothing:antialiased}
+::selection{background:var(--gold);color:#000}
+::-webkit-scrollbar{width:9px}
+::-webkit-scrollbar-track{background:#05091c}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold),var(--gold2));border-radius:9px}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+section{position:relative;padding:120px 6%;overflow:hidden;scroll-margin-top:76px}
+
+/* ============ 加载屏 ============ */
+#loader{position:fixed;inset:0;z-index:9999;background:radial-gradient(circle at 50% 45%,#101a3d,#040714 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s ease,visibility 1s}
+#loader.done{opacity:0;visibility:hidden}
+.load-emblem{width:110px;height:110px;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 40px var(--serif);color:var(--gold);position:relative;animation:loadPulse 1.6s ease-in-out infinite;box-shadow:0 0 40px rgba(248,207,90,.3),inset 0 0 30px rgba(248,207,90,.12)}
+.load-emblem::before,.load-emblem::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(248,207,90,.45);animation:spin 9s linear infinite}
+.load-emblem::after{inset:-24px;border-style:solid;border-color:rgba(87,230,255,.3);animation:spin 14s linear infinite reverse}
+.load-text{margin-top:34px;letter-spacing:.5em;font-size:14px;color:var(--muted);padding-left:.5em}
+.load-bar{width:220px;height:2px;background:rgba(255,255,255,.1);margin-top:22px;border-radius:2px;overflow:hidden}
+.load-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--cyan));box-shadow:0 0 12px var(--gold);transition:width .25s}
+@keyframes loadPulse{50%{box-shadow:0 0 70px rgba(248,207,90,.6),inset 0 0 40px rgba(248,207,90,.25);transform:scale(1.04)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ============ 鼠标光晕 / 背景 / 进度 ============ */
+.cursor-glow{position:fixed;width:380px;height:380px;border-radius:50%;pointer-events:none;z-index:1;background:radial-gradient(circle,rgba(87,230,255,.10),rgba(177,132,255,.05) 45%,transparent 70%);transform:translate(-50%,-50%);transition:opacity .4s;mix-blend-mode:screen}
+#starfield{position:fixed;inset:0;z-index:0;pointer-events:none}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:1000;background:linear-gradient(90deg,var(--gold),var(--cyan),var(--purple));box-shadow:0 0 14px var(--gold)}
+
+/* ============ 导航 ============ */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:20px 6%;transition:.4s;backdrop-filter:blur(0)}
+nav.scrolled{padding:12px 6%;background:rgba(5,9,26,.78);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav-logo{display:flex;align-items:center;gap:12px;font:700 19px var(--serif);letter-spacing:2px}
+.nav-logo .mini{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:700 16px var(--serif);box-shadow:0 0 18px rgba(248,207,90,.25)}
+.nav-links{display:flex;gap:30px;font-size:14px;color:var(--muted)}
+.nav-links a{position:relative;padding:6px 0;transition:color .3s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--gold);transition:width .3s}
+.nav-links a:hover,.nav-links a.active{color:var(--gold)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.nav-toggle span{width:24px;height:2px;background:var(--gold);transition:.3s}
+
+/* ============ 通用标题 / 入场 ============ */
+.sec-head{text-align:center;margin-bottom:70px;position:relative;z-index:2}
+.sec-tag{display:inline-block;font-size:12px;letter-spacing:.45em;color:var(--gold);border:1px solid rgba(248,207,90,.4);padding:6px 18px;border-radius:30px;margin-bottom:20px;background:rgba(248,207,90,.05)}
+.sec-title{font:700 clamp(30px,4.5vw,52px) var(--serif);letter-spacing:4px;background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sec-sub{margin-top:14px;color:var(--muted);font-size:15px;letter-spacing:2px}
+.reveal{opacity:0;transform:translateY(50px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.show{opacity:1;transform:none}
+.reveal-left{opacity:0;transform:translateX(-60px);transition:opacity .9s,transform .9s;transition-delay:var(--d,0s)}
+.reveal-left.show{opacity:1;transform:none}
+.reveal-right{opacity:0;transform:translateX(60px);transition:opacity .9s,transform .9s;transition-delay:var(--d,0s)}
+.reveal-right.show{opacity:1;transform:none}
+
+/* ============ 首屏 ============ */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 4% 40px;background:radial-gradient(ellipse at 50% 40%,rgba(30,48,110,.55),transparent 65%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(120,160,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,160,255,.05) 1px,transparent 1px);background-size:70px 70px;mask-image:radial-gradient(circle at 50% 50%,#000 10%,transparent 72%);animation:gridMove 24s linear infinite;z-index:-1}
+@keyframes gridMove{to{background-position:70px 70px}}
+.hero-rings{position:absolute;width:min(78vw,760px);aspect-ratio:1;border:1px solid rgba(248,207,90,.18);border-radius:50%;z-index:-1;animation:spin 40s linear infinite}
+.hero-rings::before,.hero-rings::after{content:"";position:absolute;inset:11%;border:1px dashed rgba(87,230,255,.22);border-radius:50%;animation:spin 26s linear infinite reverse}
+.hero-rings::after{inset:24%;border:1px solid rgba(177,132,255,.28);animation:spin 18s linear infinite}
+.hero-glow{position:absolute;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,rgba(87,230,255,.14),transparent 68%);filter:blur(20px);z-index:-1;animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.18);opacity:.55}}
+.hero-emblem{width:132px;height:132px;margin:0 auto 34px;position:relative;animation:floatY 6s ease-in-out infinite}
+.hero-emblem .ring{position:absolute;inset:0;border:2px solid var(--gold);border-radius:50%;box-shadow:0 0 30px rgba(248,207,90,.35),inset 0 0 22px rgba(248,207,90,.15)}
+.hero-emblem .ring.two{inset:-11px;border:1px dashed rgba(87,230,255,.55);animation:spin 16s linear infinite}
+.hero-emblem .core{position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(248,207,90,.2),rgba(5,9,26,.9));display:grid;place-items:center;font:700 46px var(--serif);color:var(--gold);text-shadow:0 0 20px rgba(248,207,90,.7)}
+.hero-emblem .yr{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);background:var(--bg);padding:0 10px;font-size:11px;letter-spacing:.3em;color:var(--cyan)}
+.hero h1{font:700 clamp(38px,6vw,80px) var(--serif);letter-spacing:8px;line-height:1.25;position:relative}
+.hero h1 .shimmer{background:linear-gradient(100deg,#fff 20%,var(--gold) 40%,#fff 60%,var(--cyan) 80%,#fff);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 5s linear infinite}
+@keyframes shimmer{to{background-position:200% center}}
+.hero-en{margin:12px auto 0;max-width:94vw;font-size:clamp(9px,1.05vw,13px);letter-spacing:.22em;color:var(--muted);line-height:1.8}
+.hero-motto{margin-top:30px;font:500 clamp(16px,2.2vw,22px) var(--serif);letter-spacing:.4em;color:var(--gold);padding-left:.4em}
+.hero-motto span{display:inline-block;opacity:0;animation:letterIn .8s forwards}
+@keyframes letterIn{to{opacity:1;filter:blur(0);transform:none}}
+.hero-cta{margin:44px 0 66px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
+.btn{padding:13px 34px;border-radius:40px;font-size:14px;letter-spacing:2px;position:relative;overflow:hidden;transition:.35s;cursor:pointer;border:1px solid var(--gold);color:var(--gold)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(248,207,90,.25)}
+.btn.fill{background:linear-gradient(100deg,var(--gold),var(--gold2));color:#1a1200;font-weight:700;border-color:transparent}
+.btn::before{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-25deg);transition:.6s}
+.btn:hover::before{left:130%}
+.scroll-hint{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);text-align:center;font-size:11px;letter-spacing:.3em;color:var(--muted)}
+.mouse{width:24px;height:38px;border:1px solid var(--muted);border-radius:14px;margin:0 auto 10px;position:relative}
+.mouse i{position:absolute;top:7px;left:50%;width:3px;height:7px;background:var(--gold);border-radius:3px;transform:translateX(-50%);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:0;transform:translate(-50%,0)}40%{opacity:1}100%{opacity:0;transform:translate(-50%,14px)}}
+
+/* ============ 校训 ============ */
+.motto-sec{background:linear-gradient(180deg,transparent,rgba(11,20,48,.6),transparent)}
+.motto-box{position:relative;text-align:center;padding:80px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.motto-box::before,.motto-box::after{content:"❖";position:absolute;top:50%;transform:translateY(-50%);color:var(--gold);font-size:22px;opacity:.6}
+.motto-box::before{left:4%}.motto-box::after{right:4%}
+.motto-big{font:700 clamp(40px,7vw,92px) var(--serif);letter-spacing:.25em;color:transparent;background:linear-gradient(90deg,var(--gold),#fff,var(--gold2));-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 25px rgba(248,207,90,.25))}
+.motto-big em{font-style:normal;display:inline-block;animation:floatY 5s ease-in-out infinite}
+.motto-big em:nth-child(2){animation-delay:.6s}.motto-big em:nth-child(3){animation-delay:1.2s}.motto-big em:nth-child(4){animation-delay:1.8s}
+@keyframes floatY{0%,100%{transform:translateY(var(--py,0px))}50%{transform:translateY(calc(var(--py,0px) - 14px))}}
+[data-parallax]{will-change:transform}
+.hero-copy{transform:translateY(var(--py,0px))}
+.major-card.flipped .major-inner{transform:rotateY(180deg)}
+.motto-note{margin-top:24px;color:var(--muted);letter-spacing:.35em;font-size:13px}
+
+/* ============ 概况数据 ============ */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative;z-index:2}
+.stat-card{position:relative;padding:34px 20px;text-align:center;border:1px solid var(--line);border-radius:16px;background:linear-gradient(160deg,rgba(20,32,70,.6),rgba(8,13,32,.6));overflow:hidden;transition:.45s}
+.stat-card::before{content:"";position:absolute;top:-2px;left:20%;right:20%;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:.45s}
+.stat-card:hover{transform:translateY(-10px);border-color:rgba(248,207,90,.5);box-shadow:0 20px 45px rgba(0,0,0,.45)}
+.stat-card:hover::before{opacity:1}
+.stat-num{font:700 46px var(--serif);background:linear-gradient(180deg,#fff,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1}
+.stat-num small{font-size:20px;color:var(--cyan);-webkit-text-fill-color:var(--cyan)}
+.stat-label{margin-top:12px;color:var(--muted);font-size:14px;letter-spacing:2px}
+.about-text{max-width:820px;margin:56px auto 0;text-align:center;color:var(--muted);font-size:16px;line-height:2.2;position:relative;z-index:2}
+
+/* ============ 时间轴 ============ */
+.timeline{position:relative;max-width:1000px;margin:0 auto;padding:20px 0}
+.timeline::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);background:linear-gradient(var(--gold),var(--cyan),var(--purple));opacity:.25}
+.tl-line{position:absolute;left:50%;top:0;width:2px;height:0;transform:translateX(-50%);background:linear-gradient(var(--gold),var(--cyan));box-shadow:0 0 12px var(--gold);transition:height 2.2s ease}
+.tl-item{width:50%;padding:0 50px 60px 0;position:relative;opacity:.15;transform:translateX(-40px);transition:.9s}
+.tl-item:nth-child(even){margin-left:50%;padding:0 0 60px 50px;transform:translateX(40px)}
+.tl-item.show{opacity:1;transform:none}
+.tl-dot{position:absolute;right:-9px;top:6px;width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--gold);box-shadow:0 0 0 4px rgba(248,207,90,.15);z-index:2}
+.tl-item:nth-child(even) .tl-dot{right:auto;left:-9px}
+.tl-item.show .tl-dot{animation:dotPulse 2s ease-in-out infinite}
+@keyframes dotPulse{50%{box-shadow:0 0 0 10px rgba(248,207,90,0),0 0 18px var(--gold)}}
+.tl-year{font:700 32px var(--serif);color:var(--gold)}
+.tl-card{margin-top:10px;padding:22px 24px;background:linear-gradient(150deg,rgba(20,32,70,.65),rgba(8,13,32,.7));border:1px solid var(--line);border-radius:14px;transition:.4s}
+.tl-card:hover{border-color:rgba(87,230,255,.5);transform:translateY(-4px)}
+.tl-card h4{font-size:17px;margin-bottom:8px;color:#fff;letter-spacing:1px}
+.tl-card p{font-size:14px;color:var(--muted);line-height:1.9}
+
+/* ============ 办学理念 ============ */
+.phil-bg{background:radial-gradient(ellipse at 20% 20%,rgba(177,132,255,.10),transparent 55%),radial-gradient(ellipse at 80% 80%,rgba(87,230,255,.10),transparent 55%)}
+.phil-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;position:relative;z-index:2}
+.phil-card{padding:36px 26px;border:1px solid var(--line);border-radius:18px;background:rgba(9,15,36,.7);position:relative;overflow:hidden;transition:.5s;min-height:210px}
+.phil-card::after{content:"";position:absolute;right:-40px;bottom:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,rgba(248,207,90,.15),transparent 70%);transition:.5s}
+.phil-card:hover{transform:translateY(-8px) rotate(-1deg);border-color:rgba(248,207,90,.5);box-shadow:0 25px 50px rgba(0,0,0,.5)}
+.phil-card:hover::after{transform:scale(1.8)}
+.phil-icon{width:46px;height:46px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-size:20px;margin-bottom:18px;transform:rotate(45deg)}
+.phil-icon span{transform:rotate(-45deg)}
+.phil-card h3{font:700 24px var(--serif);color:#fff;letter-spacing:3px}
+.phil-card p{margin-top:10px;color:var(--muted);font-size:14px;line-height:1.9}
+.nut-wrap{margin-top:70px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;position:relative;z-index:2}
+.nut-orbit{width:320px;height:320px;max-width:100%;margin:auto;position:relative;border:1px solid rgba(248,207,90,.25);border-radius:50%;animation:spin 30s linear infinite}
+.nut-orbit::before{content:"";position:absolute;inset:14%;border:1px dashed rgba(87,230,255,.3);border-radius:50%;animation:spin 18s linear infinite reverse}
+.nut-core{position:absolute;inset:32%;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold),var(--gold2));display:grid;place-items:center;text-align:center;color:#3a2600;font:700 22px var(--serif);box-shadow:0 0 50px rgba(248,207,90,.45);animation:floatY 5s ease-in-out infinite}
+.nut-dot{position:absolute;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:0 0 16px var(--cyan)}
+.nut-dot.d1{top:8%;left:48%}.nut-dot.d2{bottom:20%;left:12%;background:var(--purple);box-shadow:0 0 16px var(--purple)}.nut-dot.d3{top:60%;right:6%}
+.nut-text h3{font:700 30px var(--serif);color:var(--gold);letter-spacing:3px}
+.nut-text p{color:var(--muted);margin-top:16px;line-height:2;font-size:15px}
+.nut-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.nut-tags span{padding:7px 16px;border:1px solid rgba(87,230,255,.35);border-radius:20px;font-size:13px;color:var(--cyan);background:rgba(87,230,255,.06)}
+
+/* ============ 专业 ============ */
+.major-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;position:relative;z-index:2}
+.major-card{height:300px;perspective:1200px;cursor:pointer}
+.major-inner{position:relative;width:100%;height:100%;transition:transform .85s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.major-card:hover .major-inner{transform:rotateY(180deg)}
+.major-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);overflow:hidden}
+.major-front{background:linear-gradient(150deg,rgba(22,36,78,.85),rgba(6,11,28,.9))}
+.major-front::before{content:"";position:absolute;top:-60px;right:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(87,230,255,.18),transparent 70%);transition:.6s}
+.major-card:hover .major-front::before{transform:scale(1.8)}
+.major-ico{color:var(--gold);filter:drop-shadow(0 0 14px rgba(248,207,90,.55));animation:floatY 5s ease-in-out infinite}
+.major-ico svg{width:46px;height:46px;display:block}
+.major-card h3{font:700 22px var(--serif);letter-spacing:2px;position:relative}
+.major-tag{display:inline-block;margin-top:10px;font-size:11px;letter-spacing:2px;color:var(--gold);border:1px solid rgba(248,207,90,.4);padding:3px 12px;border-radius:20px;width:fit-content}
+.major-back{transform:rotateY(180deg);background:linear-gradient(150deg,rgba(248,207,90,.14),rgba(87,230,255,.1));border-color:rgba(248,207,90,.4)}
+.major-back h4{font:700 22px var(--serif);color:var(--gold)}
+.major-back p{font-size:14px;color:var(--txt);line-height:2;margin-top:14px}
+
+/* ============ 校园 / 图文 ============ */
+.campus-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;position:relative;z-index:2}
+.campus-visual{position:relative;height:420px;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(150deg,rgba(20,32,70,.7),rgba(6,11,28,.9))}
+.campus-visual .orb{position:absolute;border-radius:50%;filter:blur(6px);opacity:.7}
+.orb.o1{width:260px;height:260px;background:radial-gradient(circle,rgba(87,230,255,.4),transparent 70%);top:-40px;left:-40px;animation:drift 12s ease-in-out infinite}
+.orb.o2{width:300px;height:300px;background:radial-gradient(circle,rgba(248,207,90,.35),transparent 70%);bottom:-80px;right:-50px;animation:drift 15s ease-in-out infinite reverse}
+.orb.o3{width:160px;height:160px;background:radial-gradient(circle,rgba(177,132,255,.4),transparent 70%);top:40%;left:40%;animation:breathe 7s ease-in-out infinite}
+@keyframes drift{50%{transform:translate(40px,30px)}}
+.campus-visual .vtext{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.campus-visual .vtext b{font:700 30px var(--serif);color:#fff;letter-spacing:4px;text-shadow:0 4px 30px #000}
+.campus-visual .vtext small{display:block;color:var(--cyan);letter-spacing:.3em;margin-top:10px;font-size:12px}
+.campus-list{display:grid;gap:14px}
+.campus-item{display:flex;gap:16px;padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:rgba(9,15,36,.6);transition:.4s;align-items:flex-start}
+.campus-item:hover{border-color:rgba(87,230,255,.5);transform:translateX(8px)}
+.campus-item i{font-style:normal;width:36px;height:36px;flex:none;border-radius:10px;background:rgba(248,207,90,.12);color:var(--gold);display:grid;place-items:center}
+.campus-item h4{font-size:16px;letter-spacing:1px}
+.campus-item p{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* ============ 荣誉墙 ============ */
+.honor-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;position:relative;z-index:2}
+.honor{padding:24px 20px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(160deg,rgba(22,36,78,.55),rgba(7,11,28,.7));font-size:14px;line-height:1.7;position:relative;transition:.45s;overflow:hidden}
+.honor::before{content:"✦";position:absolute;top:12px;right:16px;color:var(--gold);opacity:.35;font-size:18px}
+.honor:hover{transform:translateY(-6px);border-color:rgba(248,207,90,.55);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.honor:hover::before{opacity:1;animation:spin 3s linear infinite}
+.honor b{color:var(--gold);font-weight:600}
+
+/* ============ 校友 / 成绩 ============ */
+.legacy{background:radial-gradient(ellipse at 50% 50%,rgba(177,132,255,.1),transparent 60%)}
+.legacy-box{max-width:900px;margin:auto;text-align:center;position:relative;z-index:2}
+.quote{font:500 clamp(20px,3vw,32px) var(--serif);line-height:1.9;color:#fff;letter-spacing:2px}
+.quote-mark{font:700 80px var(--serif);color:var(--gold);opacity:.3;line-height:.6}
+.alumni{margin-top:30px;display:inline-flex;align-items:center;gap:16px;padding:14px 28px;border:1px solid var(--line);border-radius:50px;background:rgba(9,15,36,.6)}
+.alumni .av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--pink));display:grid;place-items:center;font:700 18px var(--serif);color:#2a1500}
+.alumni div{text-align:left}.alumni b{color:#fff;letter-spacing:2px}.alumni small{display:block;color:var(--muted);font-size:12px}
+.achieve-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin-top:60px}
+.achieve{padding:26px;border:1px solid var(--line);border-radius:16px;background:rgba(9,15,36,.6)}
+.achieve .n{font:700 38px var(--serif);color:var(--cyan)}
+.achieve .t{font-size:13px;color:var(--muted);margin-top:8px;letter-spacing:1px}
+
+/* ============ 页脚 ============ */
+footer{padding:90px 6% 40px;background:linear-gradient(180deg,transparent,rgba(7,13,34,.9));border-top:1px solid var(--line);position:relative;z-index:2}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:50px;max-width:1100px;margin:auto}
+.foot-brand h2{font:700 26px var(--serif);letter-spacing:3px;color:var(--gold)}
+.foot-brand p{color:var(--muted);font-size:14px;margin-top:14px;line-height:2}
+.foot-col h4{font-size:15px;letter-spacing:2px;margin-bottom:18px;color:#fff}
+.foot-col p{color:var(--muted);font-size:14px;line-height:2.2}
+.foot-bottom{max-width:1100px;margin:60px auto 0;padding-top:22px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--muted);font-size:12px;letter-spacing:1px}
+.back-top{position:fixed;right:26px;bottom:26px;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);background:rgba(5,9,26,.8);color:var(--gold);display:grid;place-items:center;z-index:800;cursor:pointer;opacity:0;transform:translateY(20px);transition:.4s;pointer-events:none}
+.back-top.show{opacity:1;transform:none;pointer-events:auto}
+.back-top:hover{background:var(--gold);color:#000;box-shadow:0 0 25px rgba(248,207,90,.5)}
+
+/* ============ 响应式 ============ */
+@media(max-width:900px){
+  .nav-links{display:none;position:absolute;top:70px;left:0;right:0;flex-direction:column;background:rgba(5,9,26,.95);padding:20px 6%;gap:18px;text-align:center}
+  .nav-links.open{display:flex}
+  .nav-toggle{display:flex}
+  .timeline::before,.tl-line{left:16px}
+  .tl-item,.tl-item:nth-child(even){width:100%;margin-left:0;padding:0 0 40px 46px;transform:none;opacity:1}
+  .tl-item{transform:translateX(-30px);opacity:.2}.tl-item.show{transform:none;opacity:1}
+  .tl-dot,.tl-item:nth-child(even) .tl-dot{left:7px;right:auto}
+  .nut-wrap,.campus-grid,.foot-top{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+  .motto-box::before,.motto-box::after{display:none}
+  section{padding:90px 6%}
+}
+@media(max-width:560px){
+  .hero h1{letter-spacing:3px}
+  .hero-motto{letter-spacing:.3em}
+  .stats-grid{grid-template-columns:1fr}
+  .stat-num{font-size:38px}
+}
+@media(max-height:740px){
+  .hero{padding-top:54px;padding-bottom:26px}
+  .hero-emblem{width:104px;height:104px;margin-bottom:16px}
+  .hero-emblem .core{font-size:36px}
+  .hero h1{font-size:clamp(32px,5vw,58px)}
+  .hero-en{font-size:clamp(8px,.9vw,11px);margin-top:8px}
+  .hero-motto{margin-top:18px;font-size:17px}
+  .hero-cta{margin:24px 0 30px}
+  .scroll-hint{bottom:12px}
+}
+</style>
+</head>
+<body>
+<!-- 加载屏 -->
+<div id="loader">
+  <div class="load-emblem">44</div>
+  <div class="load-text">成都市第四十四中学</div>
+  <div class="load-bar"><i id="loadBar"></i></div>
+</div>
+
+<div class="cursor-glow" id="cursorGlow"></div>
+<canvas id="starfield"></canvas>
+<div class="scroll-progress" id="progress"></div>
+
+<!-- 导航 -->
+<nav id="nav">
+  <a href="#home" class="nav-logo"><span class="mini">44</span> 成都四十四中</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#home">首页</a><a href="#about">学校概况</a><a href="#history">历史沿革</a>
+    <a href="#philosophy">办学理念</a><a href="#majors">专业设置</a><a href="#honors">荣誉成果</a>
+  </div>
+  <div class="nav-toggle" id="navToggle"><span></span><span></span><span></span></div>
+</nav>
+
+<!-- 首屏 -->
+<header class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-rings"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-emblem" data-parallax="0.12">
+    <div class="ring"></div><div class="ring two"></div>
+    <div class="core">44</div><div class="yr">SINCE 1958</div>
+  </div>
+  <div class="hero-copy" data-parallax="0.06">
+    <h1><span class="shimmer">成都市第四十四中学</span></h1>
+    <div class="hero-en">CHENGDU NO.44 MIDDLE SCHOOL · CHENGDU DONGZIKOU VOCATIONAL HIGH SCHOOL</div>
+    <div class="hero-motto" id="heroMotto">持重守静 · 立己利人</div>
+    <div class="hero-cta">
+      <a href="#about" class="btn fill">探索校园</a>
+      <a href="#majors" class="btn">专业风采</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="mouse"><i></i></div>SCROLL DOWN</div>
+</header>
+
+<!-- 校训 -->
+<section class="motto-sec" id="motto">
+  <div class="motto-box reveal">
+    <div class="motto-big"><em>持</em><em>重</em><em>守</em><em>静</em> &nbsp; <em>立</em><em>己</em><em>利</em><em>人</em></div>
+    <div class="motto-note">做温暖教育 · 育坚果青年 —— 办品牌学校，建精神家园，育幸福师生</div>
+  </div>
+</section>
+
+<!-- 学校概况 -->
+<section id="about">
+  <div class="sec-head reveal">
+    <span class="sec-tag">ABOUT US · 学校概况</span>
+    <div class="sec-title">六十八载深耕 · 温暖育人</div>
+    <div class="sec-sub">府河之畔，沙河之滨，一所跨越时代的品牌学校</div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card reveal" style="--d:.05s"><div class="stat-num"><span class="count" data-to="1958">0</span></div><div class="stat-label">创校年份</div></div>
+    <div class="stat-card reveal" style="--d:.12s"><div class="stat-num"><span class="count" data-to="3000">0</span><small>+</small></div><div class="stat-label">在校学生</div></div>
+    <div class="stat-card reveal" style="--d:.19s"><div class="stat-num"><span class="count" data-to="60">0</span><small>+</small></div><div class="stat-label">教学班级</div></div>
+    <div class="stat-card reveal" style="--d:.26s"><div class="stat-num"><span class="count" data-to="150">0</span><small>+</small></div><div class="stat-label">教职员工</div></div>
+    <div class="stat-card reveal" style="--d:.33s"><div class="stat-num"><span class="count" data-to="100">0</span><small>%</small></div><div class="stat-label">毕业生就业率</div></div>
+    <div class="stat-card reveal" style="--d:.40s"><div class="stat-num"><span class="count" data-to="60">0</span><small>+</small></div><div class="stat-label">校外实训基地</div></div>
+  </div>
+  <p class="about-text reveal">成都市第四十四中学（成都市洞子口职业高级中学校）创办于1958年，是成都市金牛区教育局直属的全日制公办高级完全中学，2009年被确认为金牛职教中心。学校坐落府河与沙河交汇之地，毗邻亲水园生态广场，环境优美、设施完备。学校以“温暖教育”为思想统领，推行“校企合作、工学结合”的办学模式，与近百家幼儿园和企业深度合作，走出了一条技能与升学并举的特色发展之路。</p>
+</section>
+
+<!-- 历史沿革 -->
+<section id="history">
+  <div class="sec-head reveal">
+    <span class="sec-tag">HISTORY · 历史沿革</span>
+    <div class="sec-title">薪火相传 · 步履铿锵</div>
+    <div class="sec-sub">从一幢教学楼到现代职教中心，每一步都写着奋斗</div>
+  </div>
+  <div class="timeline">
+    <div class="tl-line" id="tlLine"></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1958</div><div class="tl-card"><h4>艰苦创校 · 梧桐初栽</h4><p>首任校长黄建明带领师生艰苦创业，学校原名“成都市和平中学校”，仅一幢教学楼、18名教师、100多名学生。坚持教学与劳动生产相结合，建立农场与校办工厂，并种下梧桐树作为建校纪念。</p></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">1985</div><div class="tl-card"><h4>增挂校名 · 开启职教</h4><p>经成都市教育局批准增设职高专业，正式增挂“成都市洞子口职业高级中学校”校名，实行“两块牌子、一套班子”，成为成都市较早创办中等职业技术教育的学校之一。</p></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2009</div><div class="tl-card"><h4>确认为金牛职教中心</h4><p>学校被确认为金牛职教中心，完成从普通高中到职教中心的跨越，实训中心、专业建设驶入快车道，开启职业教育发展的新篇章。</p></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2016</div><div class="tl-card"><h4>对口高考 · 首战告捷</h4><p>首届对口高职高考班创造历史佳绩：专科上线率100%，本科上线率53%，其中信息类本科上线率高达58.1%，稳居全市同类学校第一名。</p></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">2017</div><div class="tl-card"><h4>再创佳绩 · 文化传承</h4><p>第二届对口高职高考班本科上线率高达82%，名列全市前茅；学校荣获“2017成都基础教育盛典天府文化传承奖”，并在全省率先创新开展普职融通职业体验训练营。</p></div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-year">至今</div><div class="tl-card"><h4>产教融合 · 迈向未来</h4><p>深化“校校合作、校企合作”，与四川化工职业技术学院开展“3+2”联合办学，建立麻柳刺绣技能大师工作室，新增智慧健康养老、运动训练等专业，教育教学成果获国家级教学成果二等奖。</p></div></div>
+  </div>
+</section>
+
+<!-- 办学理念 -->
+<section class="phil-bg" id="philosophy">
+  <div class="sec-head reveal">
+    <span class="sec-tag">PHILOSOPHY · 办学理念</span>
+    <div class="sec-title">温暖教育 · 润泽无痕</div>
+    <div class="sec-sub">以文化人，以温暖成就每一个生命的出彩</div>
+  </div>
+  <div class="phil-grid">
+    <div class="phil-card reveal" style="--d:.05s"><div class="phil-icon"><span>暖</span></div><h3>办学理念</h3><p>做温暖教育，育坚果青年。让教育有温度，让每一个学生被看见、被尊重、被成就。</p></div>
+    <div class="phil-card reveal" style="--d:.12s"><div class="phil-icon"><span>德</span></div><h3>校风</h3><p>德业双修，知行合一。以德立身，以业立功，在实践中求真知、练真本领。</p></div>
+    <div class="phil-card reveal" style="--d:.19s"><div class="phil-icon"><span>教</span></div><h3>教风</h3><p>适性而为，润泽无痕。尊重差异，因材施教，如春风化雨般滋养学生成长。</p></div>
+    <div class="phil-card reveal" style="--d:.26s"><div class="phil-icon"><span>学</span></div><h3>学风</h3><p>学思并进，自信自强。勤学善思，知行合一，培养终身学习与自我发展的能力。</p></div>
+  </div>
+  <div class="nut-wrap">
+    <div class="reveal-left"><div class="nut-orbit"><div class="nut-core">坚果<br>青年</div><span class="nut-dot d1"></span><span class="nut-dot d2"></span><span class="nut-dot d3"></span></div></div>
+    <div class="nut-text reveal-right">
+      <h3>什么是“坚果青年”？</h3>
+      <p>学校号召全体学子争做营养有品质、朴实有内涵的新时代“坚果青年”——有坚定的理想信念、坚毅的意志品质、坚韧的身心素质、坚实的学识本领、坚贞的奋斗精神。通过普职融通职业体验训练营与新生综合训练营，促进普通中学学生与中职学生成长为“1+N型”新型复合型人才。</p>
+      <div class="nut-tags"><span>坚定的理想信念</span><span>坚毅的意志品质</span><span>坚韧的身心素质</span><span>坚实的学识本领</span><span>坚贞的奋斗精神</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 专业设置 -->
+<section id="majors">
+  <div class="sec-head reveal">
+    <span class="sec-tag">MAJORS · 专业设置</span>
+    <div class="sec-title">匠心专业 · 技能筑梦</div>
+    <div class="sec-sub">鼠标悬停卡片，翻转查看专业介绍（触屏点击翻转）</div>
+  </div>
+  <div class="major-grid">
+    <div class="major-card reveal" style="--d:.03s"><div class="major-inner"><div class="major-face major-front"><div class="major-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="24" cy="24" r="7"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/></svg></div><div><h3>数控技术应用</h3><span class="major-tag">市级重点专业</span></div></div><div class="major-face major-back"><h4>数控技术应用</h4><p>智能制造方向，依托千余平米数控实训中心，培养掌握数控编程与精密加工的高素质技能人才，对接智能制造产业。</p></div></div></div>
+    <div class="major-card reveal" style="--d:.08s"><div class="major-inner"><div class="major-face major-front"><div class="major-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 41S7 30 7 18a9 9 0 0 1 17-4 9 9 0 0 1 17 4c0 12-17 23-17 23z"/></svg></div><div><h3>幼儿保育</h3><span class="major-tag">市级重点专业</span></div></div><div class="major-face major-back"><h4>幼儿保育</h4><p>原学前教育专业，配备幼儿活动与照护实训室，与近百家幼儿园合作，毕业生供不应求，就业推荐率100%。</p></div></div></div>
+    <div class="major-card reveal" style="--d:.13s"><div class="major-inner"><div class="major-face major-front"><div class="major-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 42V14l16-8 16 8v28M8 42h32M16 42V24h8v18M29 42V20h6v22M13 20h4M13 26h4M30 24h5M30 30h5"/></svg></div><div><h3>建筑装饰</h3><span class="major-tag">市级重点专业</span></div></div><div class="major-face major-back"><h4>建筑装饰</h4><p>配有建筑装饰雕刻室，融合艺术与技术，培养空间设计与装饰施工技能人才，让创意落地为美好空间。</p></div></div></div>
+    <div class="major-card reveal" style="--d:.18s"><div class="major-inner"><div class="major-face major-front"><div class="major-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M24 5 42 15v18L24 43 6 33V15L24 5zM6 15l18 10 18-10M24 25v18"/></svg></div><div><h3>物流服务与管理</h3><span class="major-tag">市级特色专业</span></div></div><div class="major-face major-back"><h4>物流服务与管理</h4><p>涵盖低空物流、计算机与财经商贸方向，依托物流实训中心强化实操，对接行业优质企业，升学就业双通道。</p></div></div></div>
+    <div class="major-card reveal" style="--d:.23s"><div class="major-inner"><div class="major-face major-front"><div class="major-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9h6l4 20h22l4-15H14M19 39a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM35 39a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg></div><div><h3>电子商务</h3><span class="major-tag">特色专业</span></div></div><div class="major-face major-back"><h4>电子商务</h4><p>建有电商智慧直播实训室与沙盘实训室，紧跟数字经济浪潮，培养直播运营、网店运营与网络营销人才。</p></div></div></div>
+    <div class="major-card reveal" style="--d:.28s"><div class="major-inner"><div class="major-face major-front"><div class="major-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="6" width="26" height="27" rx="6"/><path d="M11 22h26M18 33l-4 9M30 33l4 9M17 15h4M27 15h4M18 27h.01M30 27h.01"/></svg></div><div><h3>城市轨道交通</h3><span class="major-tag">重点建设专业</span></div></div><div class="major-face major-back"><h4>城市轨道交通车辆运用与检修</h4><p>建有轨道交通实训中心，面向城市轨道交通行业，培养车辆运用、检修与维护的专业技术人才。</p></div></div></div>
+    <div class="major-card reveal" style="--d:.33s"><div class="major-inner"><div class="major-face major-front"><div class="major-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M41 7C21 7 9 17 9 31c0 5 1 8 3 11M41 7c0 20-10 30-27 32M15 39c6-11 14-19 23-25"/></svg></div><div><h3>智慧健康养老服务</h3><span class="major-tag">新增专业</span></div></div><div class="major-face major-back"><h4>智慧健康养老服务</h4><p>顺应老龄化社会需求，融合智慧养老与健康照护，培养懂技术、有温度的养老服务与管理专门人才。</p></div></div></div>
+    <div class="major-card reveal" style="--d:.38s"><div class="major-inner"><div class="major-face major-front"><div class="major-ico"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8h18v12a9 9 0 0 1-18 0V8zM15 12H9v4a6 6 0 0 0 6 6M33 12h6v4a6 6 0 0 1-6 6M24 29v7M17 41h14M19 36h10"/></svg></div><div><h3>运动训练</h3><span class="major-tag">新增专业</span></div></div><div class="major-face major-back"><h4>运动训练</h4><p>依托200米塑胶运动场与专业训练设施，培养具备专项运动技能与教学训练能力的复合型体育人才。</p></div></div></div>
+  </div>
+</section>
+
+<!-- 校园环境 -->
+<section id="campus">
+  <div class="sec-head reveal">
+    <span class="sec-tag">CAMPUS · 校园环境</span>
+    <div class="sec-title">依水而建 · 匠心育人</div>
+    <div class="sec-sub">优美的校园环境，完备的实训设施，成就技能的摇篮</div>
+  </div>
+  <div class="campus-grid">
+    <div class="campus-visual reveal-left" data-parallax="0.04">
+      <div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div>
+      <div class="vtext"><div><b>府河 · 沙河畔</b><small>新泉路32号 · 美丽校园</small></div></div>
+    </div>
+    <div class="campus-list">
+      <div class="campus-item reveal-right" style="--d:.05s"><i>◈</i><div><h4>现代化实训中心</h4><p>建有数控实训中心、物流实训中心、轨道交通实训中心等20余个校内实训室。</p></div></div>
+      <div class="campus-item reveal-right" style="--d:.12s"><i>◈</i><div><h4>智慧教学空间</h4><p>云桌面网络机房、VR虚拟仿真实训室、电商智慧直播实训室，教学仪器总值849.5万元。</p></div></div>
+      <div class="campus-item reveal-right" style="--d:.19s"><i>◈</i><div><h4>产教融合基地</h4><p>与成都近百家幼儿园和企业签订合作协议，开辟60多个校外实训基地。</p></div></div>
+      <div class="campus-item reveal-right" style="--d:.26s"><i>◈</i><div><h4>优美校园环境</h4><p>紧邻亲水园生态广场，200米塑胶运动场，绿树成荫，是潜心学习的理想家园。</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 荣誉成果 -->
+<section id="honors">
+  <div class="sec-head reveal">
+    <span class="sec-tag">HONORS · 荣誉成果</span>
+    <div class="sec-title">硕果累累 · 载誉前行</div>
+    <div class="sec-sub">每一项荣誉，都是对耕耘与匠心的最好褒奖</div>
+  </div>
+  <div class="honor-grid">
+    <div class="honor reveal" style="--d:.03s"><b>国家级教学成果二等奖</b><br>教育教学成果获国家级表彰</div>
+    <div class="honor reveal" style="--d:.08s"><b>教育部德育工作典型案例</b><br>入选全国中小学德育工作典型案例</div>
+    <div class="honor reveal" style="--d:.13s"><b>四川省内务管理示范校</b><br>中等职业教育学生内务管理示范学校</div>
+    <div class="honor reveal" style="--d:.18s"><b>四川省教学成果特等奖</b><br>2022年获评，成果获国家级二等奖</div>
+    <div class="honor reveal" style="--d:.23s"><b>成都市文明单位</b><br>精神文明建设丰硕成果</div>
+    <div class="honor reveal" style="--d:.28s"><b>成都市校风示范校</b><br>优良校风建设的典范</div>
+    <div class="honor reveal" style="--d:.33s"><b>成都市职业教育先进集体</b><br>职业教育发展的先锋</div>
+    <div class="honor reveal" style="--d:.38s"><b>金牛区最具魅力学校</b><br>区域教育的亮丽名片</div>
+    <div class="honor reveal" style="--d:.43s"><b>天府文化传承奖</b><br>2017成都基础教育盛典授予</div>
+    <div class="honor reveal" style="--d:.48s"><b>创业和就业培训基地</b><br>成都市六部门联合认定</div>
+  </div>
+</section>
+
+<!-- 校友与成绩 -->
+<section class="legacy" id="legacy">
+  <div class="sec-head reveal">
+    <span class="sec-tag">LEGACY · 桃李芬芳</span>
+    <div class="sec-title">星光璀璨 · 骄傲同行</div>
+  </div>
+  <div class="legacy-box">
+    <div class="quote-mark reveal">“</div>
+    <p class="quote reveal" style="--d:.1s">在这里，每一个梦想都被温柔以待；<br>从这里，每一位学子都奔赴属于自己的星辰大海。</p>
+    <div class="alumni reveal" style="--d:.2s"><div class="av">段</div><div><b>段奥娟</b><small>知名校友 · 歌手</small></div></div>
+    <div class="achieve-row">
+      <div class="achieve reveal"><div class="n">100%</div><div class="t">对口高职高考专科上线率</div></div>
+      <div class="achieve reveal" style="--d:.08s"><div class="n">82%</div><div class="t">2017届本科上线率</div></div>
+      <div class="achieve reveal" style="--d:.16s"><div class="n">58.1%</div><div class="t">信息类本科上线率 · 全市第一</div></div>
+      <div class="achieve reveal" style="--d:.24s"><div class="n">100%</div><div class="t">毕业生就业率</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 页脚 -->
+<footer id="contact">
+  <div class="foot-top">
+    <div class="foot-brand">
+      <h2>成都市第四十四中学</h2>
+      <p>持重守静，立己利人。<br>做温暖教育，育坚果青年。<br>办品牌学校，建精神家园，育幸福师生。</p>
+    </div>
+    <div class="foot-col"><h4>联系我们</h4><p>📍 成都市金牛区沙河源街道新泉路32号<br>📞 028-83110716<br>🌐 www.cd44.cn<br>🚇 沙河源地铁站C1口步行290米</p></div>
+    <div class="foot-col"><h4>快速导航</h4><p><a href="#about">学校概况</a><br><a href="#history">历史沿革</a><br><a href="#philosophy">办学理念</a><br><a href="#majors">专业设置</a><br><a href="#honors">荣誉成果</a></p></div>
+  </div>
+  <div class="foot-bottom"><span>© 2026 成都市第四十四中学 · 成都市洞子口职业高级中学校</span><span>温暖教育 · 筑梦未来 · SINCE 1958</span></div>
+</footer>
+
+<div class="back-top" id="backTop">↑</div>
+
+<script>
+(function(){
+'use strict';
+
+/* ---------- 加载屏 ---------- */
+var loader=document.getElementById('loader'),loadBar=document.getElementById('loadBar'),lp=0;
+var loadTimer=setInterval(function(){
+  lp+=Math.random()*17+7;if(lp>=100){lp=100;clearInterval(loadTimer);
+    loadBar.style.width='100%';
+    setTimeout(function(){loader.classList.add('done');setTimeout(init,420);},320);
+  }else{loadBar.style.width=lp+'%';}
+},110);
+
+function init(){
+  /* ---------- 校训逐字入场 ---------- */
+  var motto=document.getElementById('heroMotto');
+  if(motto){
+    var chars=Array.from(motto.textContent);motto.textContent='';
+    chars.forEach(function(c,i){
+      var s=document.createElement('span');s.textContent=c===' '?'\u00a0':c;
+      s.style.animationDelay=(0.3+i*0.05)+'s';motto.appendChild(s);
+    });
+  }
+
+  /* ---------- 星空粒子背景 ---------- */
+  var canvas=document.getElementById('starfield'),ctx=canvas.getContext('2d');
+  var W=0,H=0,DPR=1,particles=[],meteors=[],mx=-9999,my=-9999;
+  var palette=['#f8cf5a','#57e6ff','#b184ff','#ffffff'];
+  function resize(){
+    DPR=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;
+    canvas.width=W*DPR;canvas.height=H*DPR;canvas.style.width=W+'px';canvas.style.height=H+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    var n=Math.max(55,Math.min(140,Math.floor(W*H/11000)));
+    particles=[];
+    for(var i=0;i<n;i++)particles.push({
+      x:Math.random()*W,y:Math.random()*H,
+      r:Math.random()*1.5+0.4,a:Math.random()*0.6+0.25,
+      vx:(Math.random()-0.5)*0.22,vy:(Math.random()-0.5)*0.22,
+      p:Math.random()*6.28,ps:Math.random()*0.02+0.006,
+      c:palette[Math.floor(Math.random()*palette.length)]
+    });
+  }
+  function render(){
+    ctx.clearRect(0,0,W,H);
+    var i,j,p,q,dx,dy,d;
+    for(i=0;i<particles.length;i++){
+      p=particles[i];p.x+=p.vx;p.y+=p.vy;
+      if(p.x<-5)p.x=W+5;if(p.x>W+5)p.x=-5;
+      if(p.y<-5)p.y=H+5;if(p.y>H+5)p.y=-5;
+      p.p+=p.ps;
+    }
+    ctx.globalAlpha=1;ctx.lineWidth=0.5;
+    for(i=0;i<particles.length;i++){
+      p=particles[i];
+      for(j=i+1;j<particles.length;j++){
+        q=particles[j];dx=p.x-q.x;dy=p.y-q.y;
+        if(dx*dx+dy*dy<130*130){
+          d=Math.sqrt(dx*dx+dy*dy);
+          ctx.strokeStyle='rgba(130,175,255,'+(0.10*(1-d/130))+')';
+          ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();
+        }
+      }
+    }
+    for(i=0;i<particles.length;i++){
+      p=particles[i];dx=p.x-mx;dy=p.y-my;
+      if(dx*dx+dy*dy<170*170){
+        d=Math.sqrt(dx*dx+dy*dy);
+        ctx.strokeStyle='rgba(87,230,255,'+(0.22*(1-d/170))+')';ctx.lineWidth=0.7;
+        ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mx,my);ctx.stroke();
+      }
+      ctx.globalAlpha=p.a*(0.6+0.4*Math.sin(p.p));
+      ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();
+    }
+    if(Math.random()<0.006)meteors.push({x:Math.random()*W*0.7,y:Math.random()*H*0.45,len:70+Math.random()*110,vx:7+Math.random()*4,vy:3.5+Math.random()*2,life:1});
+    ctx.globalAlpha=1;
+    meteors=meteors.filter(function(m){
+      m.x+=m.vx;m.y+=m.vy;m.life-=0.011;
+      var g=ctx.createLinearGradient(m.x,m.y,m.x-m.len,m.y-m.len*0.5);
+      g.addColorStop(0,'rgba(248,207,90,'+Math.max(0,m.life)+')');
+      g.addColorStop(1,'rgba(248,207,90,0)');
+      ctx.strokeStyle=g;ctx.lineWidth=1.6;ctx.beginPath();
+      ctx.moveTo(m.x,m.y);ctx.lineTo(m.x-m.len,m.y-m.len*0.5);ctx.stroke();
+      return m.life>0&&m.x<W+200&&m.y<H+200;
+    });
+    requestAnimationFrame(render);
+  }
+  resize();render();
+
+  /* ---------- 滚动交互 ---------- */
+  var progress=document.getElementById('progress'),nav=document.getElementById('nav');
+  var backTop=document.getElementById('backTop'),cursor=document.getElementById('cursorGlow');
+  var navLinks=Array.prototype.slice.call(document.querySelectorAll('.nav-links a'));
+  var secs=Array.prototype.slice.call(document.querySelectorAll('section[id],header[id]'));
+  var ticking=false;
+  function onScroll(){
+    var y=window.pageYOffset||document.documentElement.scrollTop;
+    var docH=document.documentElement.scrollHeight-window.innerHeight;
+    progress.style.width=(docH>0?y/docH*100:0)+'%';
+    if(y>40)nav.classList.add('scrolled');else nav.classList.remove('scrolled');
+    if(y>600)backTop.classList.add('show');else backTop.classList.remove('show');
+    var els=document.querySelectorAll('[data-parallax]');
+    for(var i=0;i<els.length;i++)els[i].style.setProperty('--py',(y*parseFloat(els[i].getAttribute('data-parallax')))+'px');
+    var tl=document.querySelector('.timeline'),tll=document.getElementById('tlLine');
+    if(tl&&tll){
+      var r=tl.getBoundingClientRect(),h=tl.offsetHeight,start=window.innerHeight*0.88;
+      var pr=(start-r.top)/(h*0.9+start-window.innerHeight*0.25);
+      pr=Math.max(0,Math.min(1,pr));tll.style.height=(pr*h)+'px';
+    }
+    var cur='';
+    secs.forEach(function(s){if(s.getBoundingClientRect().top<window.innerHeight*0.42)cur=s.id;});
+    navLinks.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur);});
+    ticking=false;
+  }
+  window.addEventListener('scroll',function(){if(!ticking){requestAnimationFrame(onScroll);ticking=true;}},{passive:true});
+  window.addEventListener('resize',function(){resize();onScroll();});
+  onScroll();
+
+  /* ---------- 鼠标光晕 ---------- */
+  window.addEventListener('mousemove',function(e){
+    mx=e.clientX;my=e.clientY;
+    cursor.style.left=mx+'px';cursor.style.top=my+'px';
+  },{passive:true});
+
+  /* ---------- 通用入场动画 ---------- */
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('show');io.unobserve(en.target);}});
+  },{threshold:0.1,rootMargin:'0px 0px -30px 0px'});
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.tl-item').forEach(function(el){io.observe(el);});
+
+  /* ---------- 数字滚动 ---------- */
+  var io2=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(!en.isIntersecting)return;
+      var el=en.target,to=parseInt(el.getAttribute('data-to'),10),dur=1900,st=performance.now();
+      function step(now){
+        var pr=Math.min(1,(now-st)/dur),ease=1-Math.pow(1-pr,4);
+        el.textContent=Math.round(to*ease);
+        if(pr<1)requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);io2.unobserve(el);
+    });
+  },{threshold:0.5});
+  document.querySelectorAll('.count').forEach(function(el){io2.observe(el);});
+
+  /* ---------- 菜单与返回顶部 ---------- */
+  var toggle=document.getElementById('navToggle'),links=document.getElementById('navLinks');
+  toggle.addEventListener('click',function(){links.classList.toggle('open');});
+  links.addEventListener('click',function(e){if(e.target.tagName==='A')links.classList.remove('open');});
+  backTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  document.querySelectorAll('.major-card').forEach(function(c){
+    c.addEventListener('click',function(){c.classList.toggle('flipped');});
+  });
+}
+})();
+</script>
+</body>
+</html>
